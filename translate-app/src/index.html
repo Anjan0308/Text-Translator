@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Translate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <div class="titlebar">
+    <span class="brand">Translate</span>
+    <button class="mode-pill" id="settingsBtn" title="Settings">
+      <span class="mode-dot" id="modeDot"></span>
+      <span id="modeLabel">Free</span>
+    </button>
+  </div>
+
+  <div class="pair-line">
+    <button class="lang-pick" id="sourcePick">
+      <span class="lang-pick-text" id="sourceLabel">Detect language</span>
+    </button>
+
+    <button class="seam" id="swapBtn" title="Swap languages" aria-label="Swap languages">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 7h11l-3-3"/>
+        <path d="M17 17H6l3 3"/>
+      </svg>
+    </button>
+
+    <button class="lang-pick" id="targetPick">
+      <span class="lang-pick-text" id="targetLabel">Spanish</span>
+    </button>
+  </div>
+
+  <div class="panes">
+    <div class="pane">
+      <textarea id="inputText" placeholder="Begin typing…" spellcheck="false"></textarea>
+      <div class="footer-row">
+        <span class="char-count" id="charCount">0</span>
+        <button class="ghost-btn" id="clearBtn">Clear</button>
+      </div>
+    </div>
+
+    <div class="seam-divider" aria-hidden="true"></div>
+
+    <div class="pane">
+      <div class="output placeholder" id="outputText">Translation appears here</div>
+      <div class="footer-row">
+        <span class="char-count">&nbsp;</span>
+        <button class="ghost-btn" id="copyBtn">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <span class="status" id="status"></span>
+    <button class="translate-btn" id="translateBtn">
+      <span>Translate</span>
+      <kbd>⌘↵</kbd>
+    </button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="settingsOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Settings</h2>
+      <button class="icon-x" id="closeSettingsBtn" aria-label="Close">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-label">Translation engine</p>
+
+      <label class="mode-option">
+        <input type="radio" name="mode" value="free" id="modeFree">
+        <div>
+          <p class="mode-title">Free</p>
+          <p class="mode-desc">A free public translation service. No setup. Best for everyday phrases.</p>
+        </div>
+      </label>
+
+      <label class="mode-option">
+        <input type="radio" name="mode" value="api" id="modeApi">
+        <div>
+          <p class="mode-title">Claude API</p>
+          <p class="mode-desc">Your own Anthropic key. Higher quality, context-aware translation.</p>
+        </div>
+      </label>
+
+      <div id="apiKeySection" class="api-key-section">
+        <label class="field-label" for="apiKeyInput">Anthropic API key</label>
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-…" autocomplete="off">
+        <p class="field-hint">Stored encrypted on this device. Sent only to api.anthropic.com.</p>
+        <p id="keyStatus" class="key-status"></p>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="translate-btn" id="saveSettingsBtn"><span>Save</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="langOverlay">
+  <div class="modal lang-modal">
+    <div class="modal-header">
+      <h2 id="langModalTitle">Choose a language</h2>
+      <button class="icon-x" id="closeLangBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="lang-search-wrap">
+      <input type="text" id="langSearch" placeholder="Search languages…" autocomplete="off">
+    </div>
+    <div class="lang-list" id="langList"></div>
+  </div>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
